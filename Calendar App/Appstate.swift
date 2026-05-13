@@ -39,12 +39,12 @@ class AppState: ObservableObject {
         calendars.filter { $0.isEnabled }
     }
     
-    func events(for date: Date) -> [CalendarEvent] {
+    func events(forDay date: Date) -> [CalendarEvent] {
         let cal = Calendar.current
         return filteredEvents.filter { cal.isDate($0.date, inSameDayAs: date) }
     }
     
-    func events(for month: Date) -> [CalendarEvent] {
+    func events(forMonth month: Date) -> [CalendarEvent] {
         let cal = Calendar.current
         let comps = cal.dateComponents([.year, .month], from: month)
         return filteredEvents.filter {
@@ -117,18 +117,18 @@ extension CalendarEvent {
             CalendarEvent(title: "Team Standup", date: date(0, 9), endDate: date(0, 10), categoryID: categories[1].id, description: "Daily sync", reminders: [.fiveMins]),
             CalendarEvent(title: "Design Review", date: date(1, 14), endDate: date(1, 15), categoryID: categories[1].id),
             CalendarEvent(title: "Gym", date: date(0, 7), endDate: date(0, 8), categoryID: categories[3].id),
-            CalendarEvent(title: "CS101 Lecture", date: date(1, 10), endDate: date(1, 11, 30), categoryID: categories[2].id),
+            CalendarEvent(title: "CS101 Lecture", date: date(1, 10), endDate: date(1, 11), categoryID: categories[2].id),
             CalendarEvent(title: "Dinner with family", date: date(2, 19), endDate: date(2, 21), categoryID: categories[0].id),
-            CalendarEvent(title: "Submit Assignment", date: date(3, 23), isTask: true, categoryID: categories[2].id, reminders: [.oneDay]),
+            CalendarEvent(title: "Submit Assignment", date: date(3, 23),categoryID: categories[2].id, reminders: [.oneDay], isTask: true),
             CalendarEvent(title: "Doctor Appointment", date: date(5, 10), categoryID: categories[0].id),
             CalendarEvent(title: "Sprint Planning", date: date(7, 10), endDate: date(7, 12), categoryID: categories[1].id),
             CalendarEvent(title: "Soccer Practice", date: date(-1, 17), categoryID: categories[3].id),
-            CalendarEvent(title: "Exam Prep", date: date(4, 18), isTask: true, categoryID: categories[2].id,
-                         checklist: [
-                             ChecklistItem(title: "Review Chapter 5"),
-                             ChecklistItem(title: "Practice problems"),
-                             ChecklistItem(title: "Make flashcards")
-                         ]),
+            CalendarEvent(title: "Exam Prep", date: date(4, 18), categoryID: categories[2].id, checklist: [
+                ChecklistItem(title: "Review Chapter 5"),
+                ChecklistItem(title: "Practice problems"),
+                ChecklistItem(title: "Make flashcards")
+            ], isTask: true),
         ]
     }
 }
+

@@ -140,7 +140,9 @@ struct MiniMonthView: View {
                     ForEach(weeks[wi], id: \.self) { date in
                         let inMonth = cal.isDate(date, equalTo: month, toGranularity: .month)
                         let isToday = cal.isDateInToday(date)
-                        let hasEvents = !appState.events(for: date).isEmpty
+                        let hasEvents = appState.events.contains { event in
+                            cal.isDate(event.date, inSameDayAs: date)
+                        }
                         
                         ZStack {
                             if isToday {
@@ -172,7 +174,7 @@ struct MiniMonthView: View {
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color(.systemBackground).opacity(0.3))
+                .fill(Color(.systemBackground))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
                         .stroke(appState.currentTheme.gridColor.color, lineWidth: 0.5)
@@ -180,3 +182,4 @@ struct MiniMonthView: View {
         )
     }
 }
+
