@@ -255,7 +255,11 @@ struct DayCell: View {
     
     var isToday: Bool { calendar.isDateInToday(date) }
     var isSelected: Bool { calendar.isDate(date, inSameDayAs: appState.selectedDate) }
-    var dayEvents: [CalendarEvent] { appState.events(for: date) }
+    var dayEvents: [CalendarEvent] {
+        appState.events.filter { event in
+            calendar.isDate(event.startDate, inSameDayAs: date)
+        }
+    }
     
     var body: some View {
         Button {
@@ -314,3 +318,4 @@ struct DayCell: View {
         }
     }
 }
+

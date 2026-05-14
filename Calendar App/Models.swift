@@ -40,6 +40,7 @@ struct CalendarEvent: Identifiable, Codable, Equatable {
     var isTask: Bool = false
     var isCompleted: Bool = false
     var linkedEventID: UUID? = nil
+    var startDate: Date { isAllDay ? date.addingTimeInterval(-1.0) : date }
 }
 
 // MARK: - Checklist Item

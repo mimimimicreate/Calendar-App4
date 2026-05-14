@@ -161,7 +161,7 @@ struct MultiDayGrid: View {
                             }
 
                             // Events
-                            ForEach(appState.events(for: date)) { event in
+                            ForEach(appState.events.filter { cal.isDate($0.date, inSameDayAs: date) }) { event in
                                 MultiDayEventChip(event: event)
                                     .onTapGesture { appState.selectedEvent = event }
                             }
