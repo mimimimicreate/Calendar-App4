@@ -13,7 +13,10 @@ struct DayPlannerView: View {
     private let cal = Calendar.current
 
     var dayEvents: [CalendarEvent] {
-        appState.events(for: appState.selectedDate)
+        let events = appState.events // assume this is an array of CalendarEvent
+        return events
+            .filter { Calendar.current.isDate($0.date, inSameDayAs: appState.selectedDate) }
+            .sorted { $0.date < $1.date }
     }
 
     var body: some View {
